@@ -1,0 +1,211 @@
+EVIDENCIA DE PRUEBAS - API BIBLIOTECA
+Autor: Jesús Santiago Martínez Pochziol
+Fecha de ejecución: 2026-08-18 01:22:02 UTC
+
+1. GET /api/health
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"ok","booksInMemory":3,"timestamp":"2026-08-18T01:22:02.400Z"}
+
+2. GET /api/books
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"data":[{"id":1,"title":"Cien años de soledad","author":"Gabriel García Márquez","publicationYear":1967,"available":true},{"id":2,"title":"El principito","author":"Antoine de Saint-Exupéry","publicationYear":1943,"available":false},{"id":3,"title":"Don Quijote de la Mancha","author":"Miguel de Cervantes","publicationYear":1605,"available":true}],"total":3}
+
+3. GET con filtro parcial por autor
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"data":[{"id":1,"title":"Cien años de soledad","author":"Gabriel García Márquez","publicationYear":1967,"available":true}],"total":1}
+
+4. GET con filtros combinados
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"data":[{"id":1,"title":"Cien años de soledad","author":"Gabriel García Márquez","publicationYear":1967,"available":true}],"total":1}
+
+5. GET con available invalido
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"VALIDATION_ERROR","message":"El filtro available solo puede ser true o false"}
+
+6. GET /api/books/1
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"data":{"id":1,"title":"Cien años de soledad","author":"Gabriel García Márquez","publicationYear":1967,"available":true}}
+
+7. GET con id invalido
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"VALIDATION_ERROR","message":"El bookId debe ser un número entero positivo"}
+
+8. GET con id inexistente
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"BOOK_NOT_FOUND","message":"No existe un libro con el identificador solicitado"}
+
+9. POST valido
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"data":{"id":4,"title":"1984","author":"George Orwell","publicationYear":1949,"available":true}}
+
+10. POST sin title
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"VALIDATION_ERROR","message":"El campo title es obligatorio"}
+
+11. POST con publicationYear como texto
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"VALIDATION_ERROR","message":"publicationYear debe ser un entero entre 1450 y 2026"}
+
+12. POST con available como texto
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"VALIDATION_ERROR","message":"El campo available debe ser true o false"}
+
+13. POST con JSON mal formado
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"INVALID_JSON","message":"El body contiene un JSON inválido"}
+
+14. PATCH valido
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"data":{"id":4,"title":"1984","author":"George Orwell","publicationYear":1949,"available":false}}
+
+15. PATCH con body vacio
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"VALIDATION_ERROR","message":"Debe enviar por lo menos un campo para actualizar"}
+
+16. PATCH intentando cambiar id
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"VALIDATION_ERROR","message":"El body contiene campos que no se pueden modificar"}
+
+17. PATCH con id inexistente
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"BOOK_NOT_FOUND","message":"No existe un libro con el identificador solicitado"}
+
+18. DELETE con id inexistente
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"BOOK_NOT_FOUND","message":"No existe un libro con el identificador solicitado"}
+
+19. DELETE /api/books/4
+HTTP/1.1 204 No Content
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+
+20. Confirmar que el libro eliminado ya no existe
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"BOOK_NOT_FOUND","message":"No existe un libro con el identificador solicitado"}
+
+21. Ruta desconocida
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+Date: Tue, 18 Aug 2026 01:22:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ROUTE_NOT_FOUND","message":"La ruta solicitada no existe","method":"GET","path":"/api/desconocida"}

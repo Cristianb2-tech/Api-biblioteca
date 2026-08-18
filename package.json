@@ -1,0 +1,24 @@
+{
+  "name": "api-biblioteca-http-cristihan-ballen",
+  "version": "1.0.0",
+  "description": "Mini proyecto de API HTTP en memoria para gestionar libros",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "check": "npm run typecheck && npm run build"
+  },
+  "author": "Cristihan David Ballen Contreras",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "tsx": "^4.23.5",
+    "typescript": "^7.0.2"
+  }
+}
